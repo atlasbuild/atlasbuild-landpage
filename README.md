@@ -1,35 +1,29 @@
-# AtlasBuild - Software Factory Landing Page
+# Atlas Build - site
 
-Landing page profissional para fábrica de software especializada em Blockchain, IA e sistemas de alta performance. Desenvolvida com Next.js 16, Tailwind CSS v4 e next-intl para suporte bilíngue (PT/EN).
+Site bilíngue (PT/EN) da Atlas Build, com um chat de diagnóstico no lugar do formulário de contato.
 
 ## 🚀 Stack Técnica
 
 - **Framework**: Next.js 16 (App Router)
-- **Styling**: Tailwind CSS v4 (OKLCH colors)
+- **Styling**: Tailwind CSS v4 + `landing.css`
 - **UI Components**: shadcn/ui (Radix UI)
-- **Animations**: Framer Motion
+- **Animations**: CSS + `landing-effects.tsx`
 - **i18n**: next-intl
-- **Forms**: React Hook Form + Zod
+- **Chat de diagnóstico**: React + Zod
 - **Email**: Resend + React Email
 - **Rate Limiting**: Upstash Redis
 - **Analytics**: Vercel Analytics + Speed Insights
 - **TypeScript**: Strict mode enabled
 
-## 🎨 Design
+## 💬 Chat de diagnóstico
 
-- **Paleta Ultra-Dark**: Fundo #0D0D12 inspirado em reflect.app
-- **Glassmorphism**: Cards com backdrop-blur e transparência
-- **Gradientes**: Purple (#8B5CF6) → Blue (#3B82F6) → Cyan (#06B6D4)
-- **Glow Effects**: Box-shadow suave nos CTAs e ícones
-- **Typography**: Geist Sans + Geist Mono
+- Perguntas, ramificações, conta de horas e validação: `src/lib/diagnostic.ts`
+- Textos: chave `chat` em `src/dictionaries/{pt,en}.json`
+- Tela: `src/components/landing/diagnostic-chat.tsx`
+- Envio por e-mail: `src/app/actions/send-diagnostic.ts`
 
-## 📋 Seções da Landing Page
-
-1. **Hero**: Headline impactante + CTAs com glow effects
-2. **Expertise Grid**: 4 cards (Blockchain, Payments, Integrações, End-to-End)
-3. **Diferencial Tech**: IA Generativa, RAG, n8n Automation
-4. **Processo**: Timeline com 4 etapas (Discovery → Deploy)
-5. **Formulário de Contato**: Validação Zod + Rate limiting + Campo WhatsApp
+O resultado aparece antes do pedido de contato, e as horas saem só do que a
+pessoa respondeu. Nada é salvo nem enviado antes da última pergunta.
 
 ## 🌐 Funcionalidades i18n
 
@@ -63,7 +57,7 @@ Preencha as variáveis obrigatórias:
 # App
 NEXT_PUBLIC_APP_URL=http://localhost:3002
 
-# Resend (para formulário de contato)
+# Resend (para o chat de diagnóstico)
 RESEND_API_KEY=re_xxxxxxxxxxxxx
 RESEND_FROM_EMAIL=onboarding@resend.dev  # Para testes use este
 RESEND_TO_EMAILS=seu-email@gmail.com     # Seu email para receber contatos
@@ -128,9 +122,9 @@ RESEND_TO_EMAILS=seu-email@gmail.com
 
 ## 🧪 Rate Limiting
 
-- **Formulário de Contato**: 3 envios por hora por IP
+- **Chat de diagnóstico**: 3 envios por hora por IP
 - **Tecnologia**: Upstash Redis com sliding window
-- **Mensagens**: Feedback claro sobre limite excedido
+- **Se o Redis estiver fora do ar**, o envio segue sem limite (o erro vai para o log)
 
 ## 🚀 Deploy
 
@@ -183,15 +177,8 @@ pnpm test:e2e     # Playwright
 
 ### Cores
 
-Edite [src/app/[locale]/globals.css](src/app/[locale]/globals.css):
-
-```css
-.dark {
-  --background: oklch(0.05 0.005 285); /* Ultra-dark */
-  --primary: oklch(0.627 0.265 303.9); /* Purple */
-  /* ... */
-}
-```
+- Site: variáveis no topo de `src/app/[locale]/(public)/landing.css`
+- Componentes `ui/`: `src/app/[locale]/globals.css`
 
 ### Copy
 
@@ -203,53 +190,6 @@ Edite os dicionários:
 ### Seções
 
 Modifique [src/app/[locale]/(public)/page.tsx](<src/app/[locale]/(public)/page.tsx>)
-
-## 📁 Estrutura do Projeto
-
-```
-src/
-├── app/
-│   ├── [locale]/                      # Rotas com i18n
-│   │   ├── (public)/                  # Landing page
-│   │   │   └── page.tsx               # Página principal
-│   │   ├── layout.tsx                 # Layout com i18n
-│   │   ├── globals.css                # Estilos globais
-│   │   └── opengraph-image.tsx        # OG Image dinâmica
-│   ├── actions/
-│   │   └── send-email.ts              # Server action com rate limiting
-│   ├── layout.tsx                     # Root layout
-│   ├── sitemap.ts                     # Sitemap dinâmico
-│   └── robots.ts                      # Robots.txt
-├── components/
-│   ├── ui/                            # shadcn/ui components
-│   │   ├── scroll-reveal.tsx          # Animação Framer Motion
-│   │   └── ...
-│   ├── emails/
-│   │   └── contact-notification.tsx   # Template React Email
-│   ├── contact-form.tsx               # Formulário de contato
-│   ├── language-selector.tsx          # Seletor de idioma
-│   ├── navbar.tsx                     # Navbar com menu mobile
-│   ├── footer.tsx                     # Footer traduzido
-│   └── theme-provider.tsx             # Dark mode provider
-├── dictionaries/
-│   ├── pt.json                        # Traduções PT
-│   └── en.json                        # Traduções EN
-├── i18n/
-│   └── request.ts                     # Configuração next-intl
-├── lib/
-│   ├── validations/
-│   │   └── contact.ts                 # Schema Zod do formulário
-│   └── utils.ts                       # Utilities
-└── middleware.ts                      # i18n + auth middleware
-```
-
-## 🔐 Autenticação
-
-- **Better Auth** com PostgreSQL
-- Email/password authentication
-- Sessões com 7 dias de duração
-- Rate limiting: 100 req/min
-- Suporte para OAuth (GitHub, Google) - comentado
 
 ## 📄 Licença
 

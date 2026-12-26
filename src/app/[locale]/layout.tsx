@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
+import { Instrument_Serif, Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
 });
 
@@ -79,13 +76,10 @@ export default async function LocaleLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "AtlasBuild",
-    description:
-      locale === "pt"
-        ? "Fábrica de software especializada em Blockchain, IA e sistemas de alta performance."
-        : "Software factory specialized in Blockchain, AI, and high-performance systems.",
+    name: "Atlas Build",
+    description: (messages.metadata as { description: string }).description,
+    email: "contato@atlasbuild.io",
     url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}`,
-    logo: `${process.env.NEXT_PUBLIC_APP_URL}/logo.png`,
     sameAs: [],
     contactPoint: {
       "@type": "ContactPoint",
@@ -97,32 +91,18 @@ export default async function LocaleLayout({
       addressCountry: "BR",
     },
     areaServed: "Worldwide",
-    service: [
-      {
-        "@type": "Service",
-        name: "Blockchain Development",
-        description: "Smart contracts, NFTs, and Web3 platforms",
-      },
-      {
-        "@type": "Service",
-        name: "AI Integration",
-        description: "Generative AI, RAG, and machine learning solutions",
-      },
-      {
-        "@type": "Service",
-        name: "Payment Systems",
-        description: "Complete gateway integrations and fintech solutions",
-      },
-      {
-        "@type": "Service",
-        name: "Custom Integrations",
-        description: "APIs, webhooks, and system automations",
-      },
+    knowsAbout: [
+      "Process automation",
+      "AI agents",
+      "RAG",
+      "Systems integration",
+      "Payments",
+      "Custom software",
     ],
   };
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale}>
       <head>
         <script
           type="application/ld+json"
@@ -130,20 +110,12 @@ export default async function LocaleLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${instrumentSerif.variable} font-sans antialiased`}
       >
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            {children}
-            <Toaster />
-            {isVercelDeployment && <Analytics />}
-            {isVercelDeployment && <SpeedInsights />}
-          </ThemeProvider>
+          {children}
+          {isVercelDeployment && <Analytics />}
+          {isVercelDeployment && <SpeedInsights />}
         </NextIntlClientProvider>
       </body>
     </html>

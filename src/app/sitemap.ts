@@ -4,7 +4,7 @@ import { routing } from "@/i18n/routing";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3002";
 
-  const routes = ["", "/login", "/signup", "/dashboard"];
+  const routes = [""];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 

@@ -1,106 +1,56 @@
-"use client";
-
 import Link from "next/link";
-import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { LanguageSelector } from "@/components/language-selector";
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { useHasMounted } from "@/hooks/use-has-mounted";
+import { useLocale, useTranslations } from "next-intl";
+import { routing } from "@/i18n/routing";
 
 export function Navbar() {
   const t = useTranslations("nav");
-  const [open, setOpen] = useState(false);
-  const mounted = useHasMounted();
-
-  const navItems = [
-    { href: "#expertise", label: t("features") },
-    { href: "#process", label: t("process") },
-    { href: "#contact", label: t("contact") },
-  ];
+  const locale = useLocale();
 
   return (
-    <header className="glass border-border/60 sticky top-0 z-50 w-full border-b">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <Link href="/" className="text-xl font-bold tracking-tight">
-          <span className="text-gradient-purple-cyan">AtlasBuild</span>
+    <header>
+      <nav className="wrap nav">
+        <Link className="logo" href={`/${locale}`}>
+          <svg className="mark" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <circle
+              cx="12"
+              cy="12"
+              r="10.2"
+              stroke="var(--gold)"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M12 1.8v20.4M2 12h20M5 5.2c3.8 2.4 10.2 2.4 14 0M5 18.8c3.8-2.4 10.2-2.4 14 0"
+              stroke="var(--gold)"
+              strokeWidth=".9"
+              opacity=".55"
+            />
+          </svg>
+          Atlas Build
         </Link>
-
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-6 md:flex">
-          {navItems.map((item) => (
+        <a className="lnk" href="#modelo">
+          {t("model")}
+        </a>
+        <a className="lnk" href="#capacidades">
+          {t("capabilities")}
+        </a>
+        <a className="lnk" href="#processo">
+          {t("process")}
+        </a>
+        <a className="lnk" href="#quem">
+          {t("about")}
+        </a>
+        <div className="lang" role="group" aria-label={t("language")}>
+          {routing.locales.map((code) => (
             <Link
-              key={item.href}
-              href={item.href}
-              className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+              key={code}
+              href={`/${code}`}
+              hrefLang={code}
+              lang={code}
+              aria-current={code === locale ? "true" : undefined}
             >
-              {item.label}
+              {code.toUpperCase()}
             </Link>
           ))}
-        </div>
-
-        {/* Desktop Actions */}
-        <div className="hidden items-center gap-2 md:flex">
-          <LanguageSelector />
-          <ThemeToggle />
-        </div>
-
-        {/* Mobile Menu */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-          {mounted ? (
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  aria-label="Open navigation menu"
-                >
-                  <Menu className="h-5 w-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="glass-strong w-[280px]">
-                <SheetHeader>
-                  <SheetTitle className="text-gradient-purple-cyan">
-                    AtlasBuild
-                  </SheetTitle>
-                </SheetHeader>
-                <div className="mt-6 flex flex-col gap-4 px-4">
-                  {navItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                  <div className="border-border/60 border-t pt-4">
-                    <LanguageSelector />
-                  </div>
-                </div>
-              </SheetContent>
-            </Sheet>
-          ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-label="Open navigation menu"
-              disabled
-              aria-hidden
-            >
-              <Menu className="h-5 w-5" />
-            </Button>
-          )}
         </div>
       </nav>
     </header>

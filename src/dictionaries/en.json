@@ -1,151 +1,408 @@
 {
   "metadata": {
-    "title": "AtlasBuild - Engineering the Future: Blockchain, AI, and High-Performance Systems",
-    "description": "From intelligent automation with RAG to Blockchain security. We build robust, scalable, custom-made solutions for your business.",
-    "keywords": "blockchain, blockchain development, smart contracts, NFT, generative AI, RAG, artificial intelligence, payment systems, API integration, n8n automation, software development, software factory"
-  },
-  "nav": {
-    "features": "Expertise",
-    "process": "Process",
-    "contact": "Contact"
+    "title": "Atlas Build | Your technology partner",
+    "description": "Software engineering boutique. We learn your operation, decide what to automate, build or remove, and execute. Free 45-minute diagnostic.",
+    "keywords": "process automation, AI agents, RAG, systems integration, payments, custom software, technology partner"
   },
   "notFound": {
     "title": "Page Not Found",
     "description": "The page you are looking for does not exist or has been moved.",
     "backHome": "Back to Home"
   },
+  "nav": {
+    "model": "Model",
+    "capabilities": "Capabilities",
+    "process": "Process",
+    "about": "About",
+    "language": "Language"
+  },
   "hero": {
-    "badge": "🚀 Software Factory",
-    "headline": "Engineering the Future",
-    "headlineGradient": "Blockchain, AI, and High-Performance Systems",
-    "subheadline": "From intelligent automation with RAG to Blockchain security. We build robust, scalable, custom-made solutions for your business.",
-    "ctaPrimary": "Talk to a Specialist",
-    "ctaSecondary": "View Our Expertise"
+    "eyebrow": "Software engineering boutique",
+    "title": "Your problem is rarely <em>a missing system</em>.",
+    "sub": "It's a process that stalls, data that doesn't talk, expensive people doing a robot's work. We come in as your company's technology partner. We learn the operation from the inside, decide what should be automated, built, or simply removed, and then execute.",
+    "ctaPrimary": "Book a diagnostic",
+    "ctaSecondary": "How we work",
+    "note": "A 45-minute call, free and with no strings. You leave with a map, even if you never hire us.",
+    "strip": [
+      "senior engineers. You talk to whoever writes the code.",
+      "years in payments, integrations and critical systems.",
+      "account-manager layers between you and delivery.",
+      "fixed scope? No. An ongoing partnership for as long as it makes sense."
+    ]
   },
-  "expertise": {
-    "title": "Our Technical Expertise",
-    "subtitle": "We master the most advanced technologies on the market",
+  "problem": {
+    "eyebrow": "01 / The diagnosis",
+    "title": "Almost every company asks for a system when what it needs is a decision.",
+    "lead": "Badly chosen software costs twice: once to build, then again to keep alive. Before writing a line, we look at where the money and the hours actually leak.",
+    "items": [
+      "<b>Spreadsheet as a system.</b> Three people copying data from one place to another, every day, with nobody counting the cost.",
+      "<b>Tools that don't talk.</b> ERP, CRM, finance and support, each with its own version of the truth.",
+      "<b>Support that doesn't scale.</b> The same 20 questions, answered by humans, all day long.",
+      "<b>A frozen system.</b> Someone built it, shipped it, vanished. Nobody touches it for fear of breaking it.",
+      "<b>AI bought without a question.</b> They signed up for the tool of the moment and nobody can say what it solved."
+    ]
+  },
+  "model": {
+    "eyebrow": "02 / The model",
+    "title": "A technology partner, not a project vendor.",
+    "lead": "A vendor ships a scope and leaves. A partner stays accountable for how the operation performs, and has every incentive to keep what was built running and improving.",
     "cards": [
       {
-        "title": "Blockchain & NFTs",
-        "description": "Smart contracts, asset tokenization, and decentralized platforms with Solidity, Web3, and Polygon."
+        "title": "Direct access",
+        "text": "There are two of us. You talk to the engineer who decides the architecture and writes the code, in the same channel, with no triage."
       },
       {
-        "title": "Payment Systems",
-        "description": "Complete integration with gateways, PIX, digital wallets, and high-availability white-label solutions."
+        "title": "Decision before build",
+        "text": "Our first deliverable is almost always a recommendation, including the recommendation not to build. Sometimes the answer is configuring what you already own."
       },
       {
-        "title": "Custom Integrations",
-        "description": "Robust APIs, webhooks, data synchronization, and complex automations between legacy and modern systems."
+        "title": "Continuity",
+        "text": "Automations and AI agents aren't finished buildings, they're live operations. We monitor, tune and extend them month after month."
       },
       {
-        "title": "End-to-End Systems",
-        "description": "From architecture to deployment. Scalable microservices, CI/CD, 24/7 monitoring, and cloud-native infrastructure."
+        "title": "Your code is yours",
+        "text": "Repository, infrastructure and documentation under your company's name from day one. A partnership is kept by results, not by hostage-taking."
       }
     ]
   },
-  "tech": {
-    "title": "Cutting-Edge AI & Automation",
-    "subtitle": "We transform complex processes into intelligent workflows",
-    "cards": [
+  "capabilities": {
+    "eyebrow": "03 / Capabilities",
+    "title": "What we can actually stand up.",
+    "lead": "A list of tools sells nothing. What matters is what each one solves. In the order they usually show up at the companies we work with.",
+    "items": [
       {
-        "title": "Generative AI",
-        "description": "Custom LLM implementations (GPT-4, Claude, LLaMA) for customer service, data analysis, and content generation."
+        "title": "Process automation",
+        "text": "Take the repetitive work off people's hands: billing, reconciliation, reporting, data entry, approvals, follow-ups. Start where it hurts most and costs least to change.",
+        "tags": "n8n, Webhooks, Workers, Cron"
       },
       {
-        "title": "RAG (Retrieval-Augmented Generation)",
-        "description": "Private knowledge bases with embeddings and vector search. AI that learns from your internal documents."
+        "title": "AI agents",
+        "text": "An agent that answers, triages, qualifies or executes inside your systems, with clear limits on what it may do alone and what it escalates to a person.",
+        "tags": "MCP, Tool calling, Guardrails, Evals"
       },
       {
-        "title": "n8n Automation",
-        "description": "Complex no-code workflows. Integrations between Slack, CRM, ERP, email, databases, and external APIs."
+        "title": "RAG and knowledge bases",
+        "text": "Your manuals, contracts, history and procedures become answers that are reliable and citable, instead of knowledge living in two people's heads.",
+        "tags": "Embeddings, Vector search, Reranking"
+      },
+      {
+        "title": "Integrations",
+        "text": "Getting ERP, CRM, gateway, spreadsheet and legacy systems to work off one set of data. The least glamorous work, and almost always the highest return.",
+        "tags": "APIs, Sync, ETL, Legacy"
+      },
+      {
+        "title": "Payments",
+        "text": "Gateways, PIX, recurring billing, splits, reconciliation and automated collection. The area where mistakes cost real money, and where we have the most mileage.",
+        "tags": "NMI, PIX, Multi-tenant, ACH"
+      },
+      {
+        "title": "Custom systems",
+        "text": "When nothing off the shelf fits: dashboards, portals, internal apps, infrastructure. Built to be maintained by someone else later, not to impress.",
+        "tags": "TypeScript, Next.js, NestJS, Kubernetes"
       }
-    ]
+    ],
+    "footnote": "<b>Blockchain and tokenization</b> are in-house too, but we only bring them in when the problem genuinely calls for it, which is rare. If someone pitches you blockchain before understanding your operation, be suspicious."
+  },
+  "agent": {
+    "eyebrow": "In practice",
+    "title": "An agent is not a chat. It is a loop.",
+    "lead": "It watches an event in your system, decides what to do, executes and then checks its own work. What tells a good one from a bad one is step four, when the numbers don't add up.",
+    "caption": "Illustrative example",
+    "log": [
+      "webhook: order #4821 paid",
+      "customer not found in the ERP",
+      "creates the record and links the order",
+      "amount differs from the gateway. escalates to a person"
+    ],
+    "stages": ["OBSERVE", "DECIDE", "EXECUTE", "VERIFY"]
   },
   "process": {
-    "title": "Our Work Process",
-    "subtitle": "From idea to launch, with full transparency",
+    "eyebrow": "04 / Process",
+    "title": "Three stages. The first one is free.",
+    "caption": "The route, from first contact to operation",
     "steps": [
       {
-        "number": "01",
-        "title": "Discovery & Alignment",
-        "description": "We deeply understand your business challenge, technical requirements, and strategic objectives."
+        "title": "Diagnostic",
+        "meta": "45 minutes · free",
+        "text": "A conversation with whoever runs the operation. We map the flow, find the bottlenecks and point out what would pay off first. You get it in writing, yours to use with anyone."
       },
       {
-        "number": "02",
-        "title": "Architecture & Prototyping",
-        "description": "We design the ideal solution: tech stack, data flows, wireframes, and accurate estimates."
+        "title": "First delivery",
+        "meta": "2 to 4 weeks · short scope",
+        "text": "We take the highest-return bottleneck and solve it end to end, in production. It's the proof: you see how we work before deciding on anything ongoing."
       },
       {
-        "number": "03",
-        "title": "Agile Development",
-        "description": "2-week sprints with continuous delivery. Rigorous code review, automated testing, and CI/CD from day 1."
-      },
-      {
-        "number": "04",
-        "title": "Deployment & Support",
-        "description": "Scalable cloud infrastructure, real-time monitoring, and specialized technical support post-launch."
+        "title": "Ongoing partnership",
+        "meta": "monthly · for as long as it fits",
+        "text": "We become the company's technology team: roadmap, maintenance, new automations, on-call and technical decisions. No penalties and no lock-in. Whoever stays, stays because it pays."
       }
+    ],
+    "nodes": ["DIAGNOSTIC", "FIRST DELIVERY", "PARTNERSHIP"]
+  },
+  "about": {
+    "eyebrow": "05 / About",
+    "title": "Two partners. Both of us write code.",
+    "lead": "Boutique means few clients at a time and no layers in between. It's our advantage and our constraint. We're honest about both.",
+    "people": [
+      {
+        "role": "Partner · Engineering",
+        "bio": "Over a decade in payments infrastructure, multi-tenant architecture and AI agent systems. Has taken payment platforms and AI tooling marketplaces from zero to production."
+      },
+      {
+        "role": "Partner · Engineering",
+        "bio": "Over a decade in fintech backend: distributed architecture, transaction processing at scale, KYC flows and high-volume data pipelines. Has integrated platforms such as Stripe, Modulr and Binance, leads technical teams in cloud-native environments and owns the blockchain side of the house."
+      }
+    ],
+    "quote": "We'd rather say “you don't need to build this” and lose the project than build something you'll maintain out of obligation."
+  },
+  "fit": {
+    "eyebrow": "06 / Fit",
+    "title": "We don't take every client.",
+    "yesTitle": "Works well with",
+    "yes": [
+      "A company with a running operation and a process that already hurts",
+      "An owner or director who takes part in technical decisions",
+      "Whoever wants a technology team without hiring one",
+      "An integration, data or automation problem with clear value"
+    ],
+    "noTitle": "Doesn't work with",
+    "no": [
+      "A fixed scope to be executed without discussion",
+      "A brief that arrives with the technology already chosen",
+      "Anyone shopping for the lowest hourly rate"
     ]
   },
-  "contact": {
-    "title": "Let's Build Something Amazing Together",
-    "subtitle": "Tell us about your project and receive a personalized proposal",
-    "form": {
-      "name": "Full name",
-      "namePlaceholder": "Your name",
-      "email": "Professional email",
-      "emailPlaceholder": "your@email.com",
-      "company": "Company",
-      "companyPlaceholder": "Your company name",
-      "phone": "Phone / WhatsApp (optional)",
-      "phonePlaceholder": "+1 (555) 123-4567",
-      "description": "Describe your project or need",
-      "descriptionPlaceholder": "Tell us about your technical challenge, objectives, and timelines...",
-      "submit": "Send Proposal",
-      "submitting": "Sending...",
-      "success": "✓ Message sent! We'll get back to you within 24h.",
-      "error": "Error sending message. Please try again."
-    },
-    "validation": {
-      "nameRequired": "Name is required",
-      "nameMin": "Name must be at least 2 characters",
-      "emailRequired": "Email is required",
-      "emailInvalid": "Invalid email",
-      "companyRequired": "Company is required",
-      "companyMin": "Company name must be at least 2 characters",
-      "descriptionRequired": "Description is required",
-      "descriptionMin": "Description must be at least 10 characters",
-      "descriptionMax": "Description must be at most 1000 characters",
-      "phoneMin": "Phone must be at least 10 digits",
-      "phoneMax": "Phone must be at most 20 digits"
-    }
+  "start": {
+    "eyebrow": "07 / Start here",
+    "title": "Start with the diagnostic.",
+    "lead": "Answer a few quick questions and see a first result right here. Then, if you like, leave your contact: we reply within one business day with a time slot, or with an honest note that we're not the best fit for your case.",
+    "direct": "Rather go direct?"
   },
   "footer": {
-    "about": {
-      "title": "About",
-      "description": "Software factory specialized in Blockchain, AI, and high-performance systems."
+    "model": "Model",
+    "capabilities": "Capabilities",
+    "diagnostic": "Diagnostic",
+    "tagline": "Software engineering, made to fit"
+  },
+  "chat": {
+    "label": "Diagnostic conversation",
+    "intro": "Hi. Just a few questions, about two minutes. This is a script, not a person and not an AI. Fernando or Luiz Felipe reads your answers afterwards.",
+    "typing": "Typing",
+    "back": "Back",
+    "restart": "Start over",
+    "send": "Send",
+    "skip": "Skip",
+    "skipped": "I'd rather skip",
+    "steps": {
+      "problem": {
+        "question": "What holds your company back the most today?",
+        "options": {
+          "spreadsheet": {
+            "label": "Spreadsheets and paper acting as a system",
+            "echo": "It works until someone is out or mistypes a number. And the cost shows up nowhere."
+          },
+          "tools": {
+            "label": "Systems that don't talk to each other",
+            "echo": "So people become the integration, copying from one screen to another."
+          },
+          "support": {
+            "label": "Repetitive support we can't keep up with",
+            "echo": "It's almost always the same questions, just answered one by one."
+          },
+          "numbers": {
+            "label": "I don't get my numbers in time to decide",
+            "echo": "When the number arrives late, the decision was already made in the dark."
+          },
+          "legacy": {
+            "label": "A frozen system nobody touches",
+            "echo": "Fear of touching it means documentation and tests are missing, not that you need a new system."
+          },
+          "idea": {
+            "label": "I have a product idea",
+            "echo": "Good. The cheap move here is finding out early whether anyone pays for it."
+          }
+        }
+      },
+      "sector": {
+        "question": "What industry are you in?",
+        "options": {
+          "construction": {
+            "label": "Construction, engineering or architecture"
+          },
+          "services": {
+            "label": "Services"
+          },
+          "retail": {
+            "label": "Retail or e-commerce"
+          },
+          "health": {
+            "label": "Healthcare"
+          },
+          "finance": {
+            "label": "Finance or payments"
+          },
+          "industry": {
+            "label": "Manufacturing"
+          },
+          "tech": {
+            "label": "Technology"
+          },
+          "other": {
+            "label": "Other"
+          }
+        }
+      },
+      "overrun": {
+        "question": "When a job goes over budget, when do you find out?",
+        "options": {
+          "during": {
+            "label": "While it's running, with time to fix it",
+            "echo": "Great, that's rare. Then the gain is in spending less effort to know."
+          },
+          "end": {
+            "label": "Only at the end, when we close the books",
+            "echo": "By then you can't fix it, only learn from it. The number has to arrive every week."
+          },
+          "unknown": {
+            "label": "I don't always find out",
+            "echo": "Then that's the place to start: cost per job, updated every week."
+          }
+        }
+      },
+      "people": {
+        "question": "How many people touch this work every week?",
+        "options": {
+          "one": {
+            "label": "One"
+          },
+          "two_three": {
+            "label": "2 or 3"
+          },
+          "four_six": {
+            "label": "4 to 6"
+          },
+          "seven_plus": {
+            "label": "7 or more"
+          }
+        }
+      },
+      "hours": {
+        "question": "And roughly how many hours a week does each one spend on it?",
+        "options": {
+          "one_two": {
+            "label": "1 to 2 hours"
+          },
+          "three_five": {
+            "label": "3 to 5 hours"
+          },
+          "six_ten": {
+            "label": "6 to 10 hours"
+          },
+          "over_ten": {
+            "label": "More than 10 hours"
+          },
+          "unknown": {
+            "label": "No idea",
+            "echo": "That's normal, hardly anyone measures it. Measuring it is already part of the diagnostic."
+          }
+        }
+      },
+      "tried": {
+        "question": "Have you tried solving this with a system before?",
+        "options": {
+          "never": {
+            "label": "Never tried",
+            "echo": "Better than carrying a bad choice around."
+          },
+          "abandoned": {
+            "label": "Yes, but the team stopped using it",
+            "echo": "It happens a lot, and it's rarely only the system's fault. We'll take that seriously."
+          },
+          "partial": {
+            "label": "We use one, but it only solves part of it",
+            "echo": "Then maybe we complete what exists instead of replacing it all."
+          },
+          "vendor": {
+            "label": "We hired someone who never finished",
+            "echo": "Frustrating, and common. We can assess what's worth keeping before starting over."
+          }
+        }
+      },
+      "urgency": {
+        "question": "When do you want this solved?",
+        "options": {
+          "now": {
+            "label": "As soon as possible"
+          },
+          "quarter": {
+            "label": "In the next three months"
+          },
+          "exploring": {
+            "label": "Just researching"
+          }
+        }
+      },
+      "detail": {
+        "question": "Last one: want to describe in a sentence how it works today?",
+        "placeholder": "E.g. three people reconcile payments in a spreadsheet every day"
+      },
+      "name": {
+        "question": "Want to take this to a free 45-minute call? Tell me your name.",
+        "placeholder": "What we should call you"
+      },
+      "company": {
+        "question": "And your company's name?",
+        "placeholder": "Company name"
+      },
+      "email": {
+        "question": "Which email should we reply to?",
+        "placeholder": "you@email.com"
+      },
+      "phone": {
+        "question": "If you prefer WhatsApp, leave your number. It's optional.",
+        "placeholder": "+00 00 0000-0000"
+      }
     },
-    "services": {
-      "title": "Services",
-      "blockchain": "Blockchain & Web3",
-      "ai": "AI & Machine Learning",
-      "payments": "Payment Systems",
-      "integrations": "Integrations",
-      "automation": "Automation"
+    "hoursEcho": {
+      "range": "By your own numbers, that's between {min} and {max} hours a month.",
+      "from": "By your own numbers, that's at least {min} hours a month."
     },
-    "company": {
-      "title": "Company",
-      "about": "About Us",
-      "process": "Process",
-      "contact": "Contact",
-      "careers": "Careers"
+    "result": {
+      "title": "Your first result",
+      "hoursLabel": "Time spent today",
+      "hoursRange": "{min} to {max} hours a month",
+      "hoursFrom": "{min}+ hours a month",
+      "hoursBasis": "Based only on your answers: people × hours per week × 4.3 weeks.",
+      "hoursUnknown": "Not measured yet. Tracking it for one week already shows whether it's worth changing.",
+      "firstStepLabel": "Where we would start",
+      "firstStep": {
+        "spreadsheet": "Pick a single spreadsheet, the one most people touch, and replace the typing with direct entry at the source. The rest can wait.",
+        "tools": "Map which data gets copied most often and connect only those two systems first. Replacing tools comes last.",
+        "support": "Pick out the questions that repeat most and automate only those, with a clear handoff to a person when it goes off script.",
+        "numbers": "Define the three numbers that change a decision of yours and make only those arrive on their own, every week.",
+        "legacy": "Assess what exists: code, access, data and risk. Only then decide whether to keep, repair or replace it.",
+        "idea": "Test it with people who would pay, in the smallest possible version, before building the full one."
+      },
+      "noteLabel": "Worth noting",
+      "notes": {
+        "abandoned": "The team has dropped a system before. Before any technology, one person has to own the routine, or the story repeats itself.",
+        "small": "That's only a few hours a month. Building something may not pay off, and we'll say so if that's the case.",
+        "construction": "For construction we already have a starting point: Mies, the system we built to control crews, weekly payments and cost per job."
+      }
     },
-    "legal": {
-      "title": "Legal",
-      "privacy": "Privacy",
-      "terms": "Terms of Use"
+    "privacy": "We only use your data to reply to this request.",
+    "errors": {
+      "name": "Please type at least two letters.",
+      "email": "Check the email, it looks incomplete.",
+      "phone": "Check the number, including the area code.",
+      "tooLong": "That's a bit long. Can you shorten it?"
     },
-    "copyright": "© 2026 AtlasBuild. All rights reserved."
+    "sending": "Sending",
+    "sent": "Got it, {name}. Fernando or Luiz Felipe will reply within one business day at {email}.",
+    "failed": "I couldn't send it right now. Your answers are still here.",
+    "rateLimited": "We've already received a few messages from you recently. If something is missing, write to us directly.",
+    "retry": "Try again",
+    "mail": "Send by email",
+    "mailSubject": "Diagnostic: {name}"
   }
 }

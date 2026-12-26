@@ -1,151 +1,408 @@
 {
   "metadata": {
-    "title": "AtlasBuild - Codificamos o Futuro: Blockchain, IA e Sistemas de Alta Performance",
-    "description": "Da automação inteligente com RAG à segurança da Blockchain. Construímos soluções robustas e escaláveis sob medida para o seu negócio.",
-    "keywords": "blockchain, desenvolvimento blockchain, smart contracts, NFT, IA generativa, RAG, inteligência artificial, sistemas de pagamento, integração APIs, automação n8n, desenvolvimento software, fábrica de software"
-  },
-  "nav": {
-    "features": "Expertise",
-    "process": "Processo",
-    "contact": "Contato"
+    "title": "Atlas Build | Parceiro de tecnologia",
+    "description": "Boutique de engenharia de software. Entendemos sua operação, decidimos o que automatizar, construir ou eliminar, e executamos. Diagnóstico de 45 minutos sem custo.",
+    "keywords": "automação de processos, agentes de IA, RAG, integração de sistemas, pagamentos, PIX, sistemas sob medida, parceiro de tecnologia"
   },
   "notFound": {
     "title": "Página Não Encontrada",
     "description": "A página que você está procurando não existe ou foi movida.",
     "backHome": "Voltar ao Início"
   },
+  "nav": {
+    "model": "Modelo",
+    "capabilities": "Capacidades",
+    "process": "Processo",
+    "about": "Quem somos",
+    "language": "Idioma"
+  },
   "hero": {
-    "badge": "🚀 Software Factory",
-    "headline": "Codificamos o Futuro",
-    "headlineGradient": "Blockchain, IA e Sistemas de Alta Performance",
-    "subheadline": "Da automação inteligente com RAG à segurança da Blockchain. Construímos soluções robustas e escaláveis sob medida para o seu negócio.",
-    "ctaPrimary": "Falar com Especialista",
-    "ctaSecondary": "Ver Nossa Expertise"
+    "eyebrow": "Boutique de engenharia de software",
+    "title": "Seu problema raramente é <em>falta de sistema</em>.",
+    "sub": "É processo que trava, dado que não conversa, gente cara fazendo trabalho de robô. A gente entra como parceiro de tecnologia da sua empresa. Entendemos a operação por dentro, decidimos o que deve ser automatizado, construído ou simplesmente eliminado, e executamos.",
+    "ctaPrimary": "Agendar diagnóstico",
+    "ctaSecondary": "Como trabalhamos",
+    "note": "Conversa de 45 min, sem custo e sem compromisso. Você sai com um mapa, mesmo que não trabalhe com a gente.",
+    "strip": [
+      "engenheiros sênior. Você fala com quem escreve o código.",
+      "anos em pagamentos, integrações e sistemas críticos.",
+      "camadas de gerente de conta entre você e a entrega.",
+      "escopo fechado? Não. Parceria contínua enquanto fizer sentido."
+    ]
   },
-  "expertise": {
-    "title": "Nossa Expertise Técnica",
-    "subtitle": "Dominamos as tecnologias mais avançadas do mercado",
+  "problem": {
+    "eyebrow": "01 / O diagnóstico",
+    "title": "Quase toda empresa pede um sistema quando precisa de uma decisão.",
+    "lead": "Software mal escolhido é caro duas vezes: custa para construir e custa para manter vivo. Antes de escrever uma linha, a gente olha onde o dinheiro e o tempo realmente vazam.",
+    "items": [
+      "<b>Planilha como sistema.</b> Três pessoas copiando dado de um lugar pro outro, todo dia, sem ninguém notar o custo.",
+      "<b>Ferramentas que não se falam.</b> ERP, CRM, financeiro e atendimento, cada um com sua própria versão da verdade.",
+      "<b>Atendimento que não escala.</b> As mesmas 20 perguntas, respondidas por gente, o dia inteiro.",
+      "<b>Sistema parado.</b> Alguém fez, entregou, sumiu. Ninguém mexe com medo de quebrar.",
+      "<b>IA comprada sem pergunta.</b> Assinaram a ferramenta da moda e ninguém sabe dizer o que ela resolveu."
+    ]
+  },
+  "model": {
+    "eyebrow": "02 / O modelo",
+    "title": "Parceiro de tecnologia, não fornecedor de projeto.",
+    "lead": "Fornecedor entrega um escopo e vai embora. Parceiro fica responsável pelo resultado da operação, e tem incentivo pra que o que ficou de pé continue funcionando e melhorando.",
     "cards": [
       {
-        "title": "Blockchain & NFTs",
-        "description": "Smart contracts, tokenização de ativos e plataformas descentralizadas com Solidity, Web3 e Polygon."
+        "title": "Acesso direto",
+        "text": "Somos dois. Você fala com o engenheiro que decide a arquitetura e escreve o código, no mesmo canal, sem triagem."
       },
       {
-        "title": "Sistemas de Pagamentos",
-        "description": "Integração completa com gateways, PIX, carteiras digitais e soluções white-label de alta disponibilidade."
+        "title": "Decisão antes de build",
+        "text": "Nossa primeira entrega é quase sempre uma recomendação, inclusive a de não construir. Às vezes a resposta é configurar o que você já tem."
       },
       {
-        "title": "Integrações Customizadas",
-        "description": "APIs robustas, webhooks, sincronização de dados e automações complexas entre sistemas legados e modernos."
+        "title": "Continuidade",
+        "text": "Automação e agente de IA não são obra entregue: são operação. Ficamos monitorando, ajustando e expandindo mês a mês."
       },
       {
-        "title": "Sistemas End-to-End",
-        "description": "Da arquitetura ao deploy. Microsserviços escaláveis, CI/CD, monitoramento 24/7 e infraestrutura cloud-native."
+        "title": "Seu código é seu",
+        "text": "Repositório, infra e documentação no nome da sua empresa desde o dia um. Parceria se mantém por resultado, não por refém."
       }
     ]
   },
-  "tech": {
-    "title": "IA e Automação de Ponta",
-    "subtitle": "Transformamos processos complexos em fluxos inteligentes",
-    "cards": [
+  "capabilities": {
+    "eyebrow": "03 / Capacidades",
+    "title": "O que a gente consegue pôr de pé.",
+    "lead": "Lista de ferramentas não vende nada. O que importa é o que cada uma resolve. Na ordem em que costumam aparecer nas empresas que atendemos.",
+    "items": [
       {
-        "title": "IA Generativa",
-        "description": "Implementação de LLMs customizados (GPT-4, Claude, LLaMA) para atendimento, análise de dados e geração de conteúdo."
+        "title": "Automação de processo",
+        "text": "Tirar da mão o que é repetitivo: cobrança, conciliação, relatório, cadastro, aprovação, follow-up. Começa pelo que dói mais e custa menos pra mudar.",
+        "tags": "n8n, Webhooks, Workers, Cron"
       },
       {
-        "title": "RAG (Retrieval-Augmented Generation)",
-        "description": "Bases de conhecimento privadas com embeddings e busca vetorial. IA que aprende com seus documentos internos."
+        "title": "Agentes de IA",
+        "text": "Agente que atende, tria, qualifica ou executa dentro dos seus sistemas, com limite claro do que pode fazer sozinho e do que escala pra uma pessoa.",
+        "tags": "MCP, Tool calling, Guardrails, Avaliação"
       },
       {
-        "title": "Automações com n8n",
-        "description": "Workflows complexos sem código. Integrações entre Slack, CRM, ERP, e-mail, bancos de dados e APIs externas."
+        "title": "RAG e base de conhecimento",
+        "text": "Seu manual, contrato, histórico e procedimento viram resposta confiável e citável, no lugar de conhecimento que só existe na cabeça de duas pessoas.",
+        "tags": "Embeddings, Vector search, Reranking"
+      },
+      {
+        "title": "Integrações",
+        "text": "Fazer ERP, CRM, gateway, planilha e sistema legado trabalharem com um dado só. É o trabalho menos glamouroso e quase sempre o de maior retorno.",
+        "tags": "APIs, Sync, ETL, Legado"
+      },
+      {
+        "title": "Pagamentos",
+        "text": "Gateway, PIX, recorrência, split, conciliação e cobrança automática. Área onde erro custa dinheiro de verdade, e onde temos mais quilometragem.",
+        "tags": "NMI, PIX, Multi-tenant, ACH"
+      },
+      {
+        "title": "Sistemas sob medida",
+        "text": "Quando nada pronto serve: painel, portal, app interno, infra. Construído pra ser mantido por outra pessoa depois, não pra impressionar.",
+        "tags": "TypeScript, Next.js, NestJS, Kubernetes"
       }
-    ]
+    ],
+    "footnote": "<b>Blockchain e tokenização</b> também estão na casa, mas só entram quando o problema realmente pede, o que é raro. Se alguém te vender blockchain antes de entender sua operação, desconfie."
+  },
+  "agent": {
+    "eyebrow": "Em prática",
+    "title": "Um agente não é um chat. É um ciclo.",
+    "lead": "Ele observa um evento no seu sistema, decide o que fazer, executa e confere o próprio trabalho. O que define se presta é o que acontece no quarto passo, quando a conta não bate.",
+    "caption": "Exemplo ilustrativo",
+    "log": [
+      "webhook: pedido #4821 pago",
+      "cliente não existe no ERP",
+      "cria o cadastro e vincula o pedido",
+      "valor diverge do gateway. escala pra uma pessoa"
+    ],
+    "stages": ["OBSERVA", "DECIDE", "EXECUTA", "CONFERE"]
   },
   "process": {
-    "title": "Nosso Processo de Trabalho",
-    "subtitle": "Da ideia ao lançamento, com transparência total",
+    "eyebrow": "04 / Processo",
+    "title": "Três etapas. A primeira é de graça.",
+    "caption": "A rota, do primeiro contato à operação",
     "steps": [
       {
-        "number": "01",
-        "title": "Discovery & Alinhamento",
-        "description": "Entendemos a fundo seu desafio de negócio, requisitos técnicos e objetivos estratégicos."
+        "title": "Diagnóstico",
+        "meta": "45 minutos · sem custo",
+        "text": "Conversa com quem toca a operação. Mapeamos o fluxo, achamos os gargalos e apontamos o que daria mais retorno primeiro. Você recebe isso por escrito, seu pra usar com quem quiser."
       },
       {
-        "number": "02",
-        "title": "Arquitetura & Prototipagem",
-        "description": "Desenhamos a solução ideal: stack tecnológica, fluxos de dados, wireframes e estimativas precisas."
+        "title": "Primeira entrega",
+        "meta": "2 a 4 semanas · escopo curto",
+        "text": "Pegamos o gargalo de maior retorno e resolvemos ele inteiro, em produção. Serve de prova: você vê como trabalhamos antes de decidir se quer continuidade."
       },
       {
-        "number": "03",
-        "title": "Desenvolvimento Ágil",
-        "description": "Sprints de 2 semanas com entregas contínuas. Code review rigoroso, testes automatizados e CI/CD desde o dia 1."
-      },
-      {
-        "number": "04",
-        "title": "Deploy & Suporte",
-        "description": "Infraestrutura cloud escalável, monitoramento em tempo real e suporte técnico especializado pós-lançamento."
+        "title": "Parceria contínua",
+        "meta": "mensal · enquanto fizer sentido",
+        "text": "Passamos a ser o time de tecnologia da empresa: roadmap, manutenção, novas automações, plantão e decisão técnica. Sem multa e sem fidelidade. Quem fica, fica porque compensa."
       }
+    ],
+    "nodes": ["DIAGNÓSTICO", "PRIMEIRA ENTREGA", "PARCERIA"]
+  },
+  "about": {
+    "eyebrow": "05 / Quem somos",
+    "title": "Dois sócios, os dois escrevem código.",
+    "lead": "Boutique quer dizer poucos clientes de cada vez e nenhuma camada no meio. É a nossa vantagem e o nosso limite. Somos honestos sobre os dois.",
+    "people": [
+      {
+        "role": "Sócio · Engenharia",
+        "bio": "Mais de uma década em infraestrutura de pagamentos, arquitetura multi-tenant e sistemas de agentes de IA. Construiu plataformas de pagamento e marketplaces de ferramentas para IA do zero à produção."
+      },
+      {
+        "role": "Sócio · Engenharia",
+        "bio": "Mais de dez anos em backend de fintech: arquitetura distribuída, processamento de transação em escala, fluxos de KYC e pipelines de alto volume. Integrou plataformas como Stripe, Modulr e Binance, lidera times técnicos em ambientes cloud-native e responde pela parte de blockchain da casa."
+      }
+    ],
+    "quote": "A gente prefere dizer “não precisa construir isso” e perder o projeto a construir algo que você vai manter por obrigação."
+  },
+  "fit": {
+    "eyebrow": "06 / Encaixe",
+    "title": "Não atendemos todo mundo.",
+    "yesTitle": "Funciona bem com",
+    "yes": [
+      "Empresa com operação rodando e processo já doendo",
+      "Dono ou diretor que participa das decisões técnicas",
+      "Quem quer um time de tecnologia sem montar um time",
+      "Problema de integração, dado ou automação com valor claro"
+    ],
+    "noTitle": "Não funciona com",
+    "no": [
+      "Escopo fechado para executar sem discussão",
+      "Briefing que já chega com a tecnologia escolhida",
+      "Quem busca o menor preço por hora"
     ]
   },
-  "contact": {
-    "title": "Vamos Construir Algo Incrível Juntos",
-    "subtitle": "Conte-nos sobre seu projeto e receba uma proposta personalizada",
-    "form": {
-      "name": "Nome completo",
-      "namePlaceholder": "Seu nome",
-      "email": "E-mail profissional",
-      "emailPlaceholder": "seu@email.com",
-      "company": "Empresa",
-      "companyPlaceholder": "Nome da sua empresa",
-      "phone": "Celular / WhatsApp (opcional)",
-      "phonePlaceholder": "+55 (11) 99999-9999",
-      "description": "Descreva seu projeto ou necessidade",
-      "descriptionPlaceholder": "Conte-nos sobre seu desafio técnico, objetivos e prazos...",
-      "submit": "Enviar Proposta",
-      "submitting": "Enviando...",
-      "success": "✓ Mensagem enviada! Retornaremos em até 24h.",
-      "error": "Erro ao enviar mensagem. Tente novamente."
-    },
-    "validation": {
-      "nameRequired": "Nome é obrigatório",
-      "nameMin": "Nome deve ter pelo menos 2 caracteres",
-      "emailRequired": "E-mail é obrigatório",
-      "emailInvalid": "E-mail inválido",
-      "companyRequired": "Empresa é obrigatória",
-      "companyMin": "Nome da empresa deve ter pelo menos 2 caracteres",
-      "descriptionRequired": "Descrição é obrigatória",
-      "descriptionMin": "Descrição deve ter pelo menos 10 caracteres",
-      "descriptionMax": "Descrição deve ter no máximo 1000 caracteres",
-      "phoneMin": "Telefone deve ter pelo menos 10 dígitos",
-      "phoneMax": "Telefone deve ter no máximo 20 dígitos"
-    }
+  "start": {
+    "eyebrow": "07 / Começo",
+    "title": "Comece pelo diagnóstico.",
+    "lead": "Responda algumas perguntas rápidas e veja um primeiro resultado aqui mesmo. Depois, se quiser, deixe seu contato: respondemos em até 24h úteis com um horário, ou dizendo honestamente que não somos a melhor opção pro seu caso.",
+    "direct": "Prefere direto?"
   },
   "footer": {
-    "about": {
-      "title": "Sobre",
-      "description": "Fábrica de software especializada em Blockchain, IA e sistemas de alta performance."
+    "model": "Modelo",
+    "capabilities": "Capacidades",
+    "diagnostic": "Diagnóstico",
+    "tagline": "Engenharia de software sob medida"
+  },
+  "chat": {
+    "label": "Conversa de diagnóstico",
+    "intro": "Oi. São poucas perguntas, cerca de dois minutos. Isto é um roteiro, não uma pessoa nem uma IA. Quem lê suas respostas depois é o Fernando ou o Luiz Felipe.",
+    "typing": "Escrevendo",
+    "back": "Voltar",
+    "restart": "Recomeçar",
+    "send": "Enviar",
+    "skip": "Pular",
+    "skipped": "Prefiro pular",
+    "steps": {
+      "problem": {
+        "question": "O que mais trava a sua empresa hoje?",
+        "options": {
+          "spreadsheet": {
+            "label": "Planilha e papel fazendo papel de sistema",
+            "echo": "Funciona até o dia em que alguém falta ou digita errado. E o custo não aparece em lugar nenhum."
+          },
+          "tools": {
+            "label": "Sistemas que não conversam entre si",
+            "echo": "Aí a integração vira gente: alguém copiando de uma tela pra outra."
+          },
+          "support": {
+            "label": "Atendimento repetitivo que não dá conta",
+            "echo": "Quase sempre são as mesmas perguntas, só que respondidas uma por uma."
+          },
+          "numbers": {
+            "label": "Não sei meus números a tempo de decidir",
+            "echo": "Quando o número chega tarde, a decisão já foi tomada no escuro."
+          },
+          "legacy": {
+            "label": "Um sistema parado que ninguém mexe",
+            "echo": "Medo de mexer é sinal de que falta documentação e teste, não de que falta sistema novo."
+          },
+          "idea": {
+            "label": "Tenho uma ideia de produto",
+            "echo": "Boa. O barato aqui é descobrir cedo se alguém paga por ela."
+          }
+        }
+      },
+      "sector": {
+        "question": "Qual é o ramo da empresa?",
+        "options": {
+          "construction": {
+            "label": "Construção, engenharia ou arquitetura"
+          },
+          "services": {
+            "label": "Serviços"
+          },
+          "retail": {
+            "label": "Varejo ou e-commerce"
+          },
+          "health": {
+            "label": "Saúde"
+          },
+          "finance": {
+            "label": "Finanças ou pagamentos"
+          },
+          "industry": {
+            "label": "Indústria"
+          },
+          "tech": {
+            "label": "Tecnologia"
+          },
+          "other": {
+            "label": "Outro"
+          }
+        }
+      },
+      "overrun": {
+        "question": "Quando uma obra passa do orçamento, em que momento você descobre?",
+        "options": {
+          "during": {
+            "label": "Durante, ainda dá pra corrigir",
+            "echo": "Ótimo, isso é raro. Então o ganho está em gastar menos esforço pra saber."
+          },
+          "end": {
+            "label": "Só no fim, quando fecha a conta",
+            "echo": "No fim já não dá pra corrigir, só pra aprender. O número precisa chegar toda semana."
+          },
+          "unknown": {
+            "label": "Nem sempre descubro",
+            "echo": "Então vale começar por aí: custo por obra, atualizado toda semana."
+          }
+        }
+      },
+      "people": {
+        "question": "Quantas pessoas põem a mão nesse trabalho toda semana?",
+        "options": {
+          "one": {
+            "label": "Uma"
+          },
+          "two_three": {
+            "label": "2 ou 3"
+          },
+          "four_six": {
+            "label": "De 4 a 6"
+          },
+          "seven_plus": {
+            "label": "7 ou mais"
+          }
+        }
+      },
+      "hours": {
+        "question": "E quantas horas por semana cada uma gasta nisso, mais ou menos?",
+        "options": {
+          "one_two": {
+            "label": "1 a 2 horas"
+          },
+          "three_five": {
+            "label": "3 a 5 horas"
+          },
+          "six_ten": {
+            "label": "6 a 10 horas"
+          },
+          "over_ten": {
+            "label": "Mais de 10 horas"
+          },
+          "unknown": {
+            "label": "Não faço ideia",
+            "echo": "Normal, quase ninguém mede. Medir isso já é parte do diagnóstico."
+          }
+        }
+      },
+      "tried": {
+        "question": "Vocês já tentaram resolver isso com algum sistema?",
+        "options": {
+          "never": {
+            "label": "Nunca tentamos",
+            "echo": "Melhor assim do que carregar uma escolha ruim."
+          },
+          "abandoned": {
+            "label": "Sim, mas o time parou de usar",
+            "echo": "Acontece muito, e raramente a culpa é só do sistema. Vamos levar isso a sério."
+          },
+          "partial": {
+            "label": "Usamos, mas resolve só uma parte",
+            "echo": "Então talvez dê pra completar o que já existe em vez de trocar tudo."
+          },
+          "vendor": {
+            "label": "Contratamos alguém que não terminou",
+            "echo": "Chato, e comum. Dá pra avaliar o que se aproveita antes de recomeçar."
+          }
+        }
+      },
+      "urgency": {
+        "question": "Pra quando você quer isso resolvido?",
+        "options": {
+          "now": {
+            "label": "O quanto antes"
+          },
+          "quarter": {
+            "label": "Nos próximos três meses"
+          },
+          "exploring": {
+            "label": "Só estou pesquisando"
+          }
+        }
+      },
+      "detail": {
+        "question": "Última: quer contar em uma frase como isso funciona hoje?",
+        "placeholder": "Ex.: três pessoas conciliam pagamento na planilha todo dia"
+      },
+      "name": {
+        "question": "Quer levar isso pra uma conversa de 45 minutos, sem custo? Me diz o seu nome.",
+        "placeholder": "Como te chamam"
+      },
+      "company": {
+        "question": "E o nome da empresa?",
+        "placeholder": "Nome da empresa"
+      },
+      "email": {
+        "question": "Em qual e-mail a gente responde?",
+        "placeholder": "seu@email.com"
+      },
+      "phone": {
+        "question": "Se preferir WhatsApp, deixa o número. É opcional.",
+        "placeholder": "(00) 00000-0000"
+      }
     },
-    "services": {
-      "title": "Serviços",
-      "blockchain": "Blockchain & Web3",
-      "ai": "IA & Machine Learning",
-      "payments": "Sistemas de Pagamento",
-      "integrations": "Integrações",
-      "automation": "Automação"
+    "hoursEcho": {
+      "range": "Pelas suas contas, são entre {min} e {max} horas por mês.",
+      "from": "Pelas suas contas, são pelo menos {min} horas por mês."
     },
-    "company": {
-      "title": "Empresa",
-      "about": "Sobre Nós",
-      "process": "Processo",
-      "contact": "Contato",
-      "careers": "Carreiras"
+    "result": {
+      "title": "Seu primeiro resultado",
+      "hoursLabel": "Tempo gasto hoje",
+      "hoursRange": "{min} a {max} horas por mês",
+      "hoursFrom": "{min}+ horas por mês",
+      "hoursBasis": "Conta feita só com as suas respostas: pessoas × horas por semana × 4,3 semanas.",
+      "hoursUnknown": "Ainda sem medida. Anotar isso por uma semana já mostra se vale a pena mexer.",
+      "firstStepLabel": "Por onde começaríamos",
+      "firstStep": {
+        "spreadsheet": "Escolher uma única planilha, a que mais gente toca, e trocar a digitação por entrada direta na origem. O resto espera.",
+        "tools": "Mapear qual dado é copiado com mais frequência e ligar só esses dois sistemas primeiro. Trocar de ferramenta fica por último.",
+        "support": "Separar as perguntas que mais se repetem e automatizar só essas, com passagem clara pra uma pessoa quando sair do roteiro.",
+        "numbers": "Definir os três números que mudam uma decisão sua e fazer só eles chegarem sozinhos, toda semana.",
+        "legacy": "Avaliar o que existe: código, acesso, dados e risco. Só depois decidir entre manter, consertar ou trocar.",
+        "idea": "Testar com quem pagaria, na menor versão possível, antes de construir a versão completa."
+      },
+      "noteLabel": "Vale atenção",
+      "notes": {
+        "abandoned": "O time já largou um sistema antes. Antes de qualquer tecnologia, precisa ter uma pessoa dona da rotina, senão a história se repete.",
+        "small": "São poucas horas por mês. Talvez não compense construir nada, e a gente diz isso se for o caso.",
+        "construction": "Para obras já temos um ponto de partida: o Mies, sistema que criamos para controlar equipe, pagamentos da semana e custo por obra."
+      }
     },
-    "legal": {
-      "title": "Legal",
-      "privacy": "Privacidade",
-      "terms": "Termos de Uso"
+    "privacy": "Usamos seus dados só para responder a este contato.",
+    "errors": {
+      "name": "Escreve pelo menos duas letras.",
+      "email": "Confere o e-mail, parece incompleto.",
+      "phone": "Confere o número, com DDD.",
+      "tooLong": "Ficou comprido demais. Resume um pouco?"
     },
-    "copyright": "© 2026 AtlasBuild. Todos os direitos reservados."
+    "sending": "Enviando",
+    "sent": "Recebido, {name}. O Fernando ou o Luiz Felipe responde em até 24h úteis no e-mail {email}.",
+    "failed": "Não consegui enviar agora. Suas respostas continuam aqui.",
+    "rateLimited": "Já recebemos alguns envios seus há pouco. Se faltou algo, escreva direto pra gente.",
+    "retry": "Tentar de novo",
+    "mail": "Enviar por e-mail",
+    "mailSubject": "Diagnóstico: {name}"
   }
 }

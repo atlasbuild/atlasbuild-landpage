@@ -4,7 +4,7 @@ test.describe("Smoke tests", () => {
   test("root redirects to default locale (/en)", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveURL(/\/en\/?$/);
-    await expect(page).toHaveTitle(/AtlasBuild/i);
+    await expect(page).toHaveTitle(/Atlas Build/i);
   });
 
   test("localized homepage exposes canonical and hreflang metadata", async ({
@@ -60,13 +60,10 @@ test.describe("Smoke tests", () => {
 
   test("navigation controls have accessible labels", async ({ page }) => {
     await page.goto("/en");
-    await expect(
-      page.getByRole("combobox", { name: "Select language" }),
-    ).toBeVisible();
+    await expect(page.getByRole("group", { name: "Language" })).toBeVisible();
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect(
-      page.getByRole("button", { name: "Open navigation menu" }),
-    ).toBeVisible();
+    await page.getByRole("link", { name: "PT" }).click();
+    await expect(page).toHaveURL(/\/pt\/?$/);
+    await expect(page.getByRole("group", { name: "Idioma" })).toBeVisible();
   });
 });
