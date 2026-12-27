@@ -7,13 +7,23 @@ Site bilíngue (PT/EN) da Atlas Build, com um chat de diagnóstico no lugar do f
 - **Framework**: Next.js 16 (App Router)
 - **Styling**: Tailwind CSS v4 + `landing.css`
 - **UI Components**: shadcn/ui (Radix UI)
-- **Animations**: CSS + `landing-effects.tsx`
+- **Animations**: WebGL2 + CSS
 - **i18n**: next-intl
 - **Chat de diagnóstico**: React + Zod
 - **Email**: Resend + React Email
 - **Rate Limiting**: Upstash Redis
 - **Analytics**: Vercel Analytics + Speed Insights
 - **TypeScript**: Strict mode enabled
+
+## ✨ Nuvem de pontos
+
+Uma única nuvem (WebGL2, sem biblioteca) atravessa a página. Ela ocupa o
+`<Stage shape="...">` mais perto do centro da tela e assume aquela forma.
+
+- Formas: `src/lib/particle-shapes.ts`
+- Motor: `src/components/landing/particle-stage.tsx`
+- Respeita "reduzir movimento" e diminui os pontos em aparelho lento. Sem
+  WebGL2, o conteúdo continua completo.
 
 ## 💬 Chat de diagnóstico
 

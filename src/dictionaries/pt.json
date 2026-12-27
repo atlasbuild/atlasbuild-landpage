@@ -14,14 +14,12 @@
     "capabilities": "Capacidades",
     "process": "Processo",
     "about": "Quem somos",
-    "language": "Idioma"
+    "language": "Idioma",
+    "cta": "Fazer o diagnóstico"
   },
   "hero": {
-    "eyebrow": "Boutique de engenharia de software",
     "title": "Seu problema raramente é <em>falta de sistema</em>.",
     "sub": "É processo que trava, dado que não conversa, gente cara fazendo trabalho de robô. A gente entra como parceiro de tecnologia da sua empresa. Entendemos a operação por dentro, decidimos o que deve ser automatizado, construído ou simplesmente eliminado, e executamos.",
-    "ctaPrimary": "Agendar diagnóstico",
-    "ctaSecondary": "Como trabalhamos",
     "note": "Conversa de 45 min, sem custo e sem compromisso. Você sai com um mapa, mesmo que não trabalhe com a gente.",
     "strip": [
       "engenheiros sênior. Você fala com quem escreve o código.",
@@ -31,7 +29,6 @@
     ]
   },
   "problem": {
-    "eyebrow": "01 / O diagnóstico",
     "title": "Quase toda empresa pede um sistema quando precisa de uma decisão.",
     "lead": "Software mal escolhido é caro duas vezes: custa para construir e custa para manter vivo. Antes de escrever uma linha, a gente olha onde o dinheiro e o tempo realmente vazam.",
     "items": [
@@ -43,7 +40,6 @@
     ]
   },
   "model": {
-    "eyebrow": "02 / O modelo",
     "title": "Parceiro de tecnologia, não fornecedor de projeto.",
     "lead": "Fornecedor entrega um escopo e vai embora. Parceiro fica responsável pelo resultado da operação, e tem incentivo pra que o que ficou de pé continue funcionando e melhorando.",
     "cards": [
@@ -66,7 +62,6 @@
     ]
   },
   "capabilities": {
-    "eyebrow": "03 / Capacidades",
     "title": "O que a gente consegue pôr de pé.",
     "lead": "Lista de ferramentas não vende nada. O que importa é o que cada uma resolve. Na ordem em que costumam aparecer nas empresas que atendemos.",
     "items": [
@@ -104,22 +99,112 @@
     "footnote": "<b>Blockchain e tokenização</b> também estão na casa, mas só entram quando o problema realmente pede, o que é raro. Se alguém te vender blockchain antes de entender sua operação, desconfie."
   },
   "agent": {
-    "eyebrow": "Em prática",
     "title": "Um agente não é um chat. É um ciclo.",
     "lead": "Ele observa um evento no seu sistema, decide o que fazer, executa e confere o próprio trabalho. O que define se presta é o que acontece no quarto passo, quando a conta não bate.",
-    "caption": "Exemplo ilustrativo",
-    "log": [
-      "webhook: pedido #4821 pago",
-      "cliente não existe no ERP",
-      "cria o cadastro e vincula o pedido",
-      "valor diverge do gateway. escala pra uma pessoa"
-    ],
-    "stages": ["OBSERVA", "DECIDE", "EXECUTA", "CONFERE"]
+    "stages": ["Observa", "Decide", "Executa", "Confere"],
+    "demo": {
+      "tabsLabel": "Escolha uma tarefa para o agente",
+      "note": "Simulação, dados fictícios",
+      "running": "Agente trabalhando",
+      "waiting": "Esperando você",
+      "done": "Concluído",
+      "again": "Rodar de novo",
+      "scenarios": {
+        "payment": {
+          "tab": "Conciliar pagamento",
+          "steps": [
+            {
+              "call": "gateway.evento",
+              "text": "Pedido 4821 foi pago."
+            },
+            {
+              "call": "erp.buscar_cliente",
+              "text": "O cliente não existe no ERP. Preciso criar o cadastro antes da baixa."
+            },
+            {
+              "call": "erp.criar_cadastro",
+              "text": "Cadastro criado e pedido vinculado."
+            },
+            {
+              "call": "conferir.valores",
+              "text": "O gateway recebeu R$ 1.180 e o pedido é de R$ 1.280. Não bate."
+            }
+          ],
+          "ask": "Faltam R$ 100. Cobro a diferença ou aceito como desconto?",
+          "first": {
+            "label": "Cobrar a diferença",
+            "result": "Cobrança de R$ 100 preparada para o cliente. A decisão ficou registrada no seu nome."
+          },
+          "second": {
+            "label": "Aceitar o desconto",
+            "result": "Baixa feita com desconto de R$ 100. A decisão ficou registrada no seu nome."
+          }
+        },
+        "support": {
+          "tab": "Atender um cliente",
+          "steps": [
+            {
+              "call": "atendimento.nova_mensagem",
+              "text": "“Meu pedido não chegou, quero cancelar.”"
+            },
+            {
+              "call": "entrega.rastrear",
+              "text": "Atraso de três dias. A política permite cancelar com reembolso."
+            },
+            {
+              "call": "atendimento.rascunhar",
+              "text": "Resposta pronta, com pedido de desculpas e as duas opções."
+            },
+            {
+              "call": "conferir.limites",
+              "text": "O reembolso é de R$ 340 e meu limite é de R$ 200. Não posso decidir sozinho."
+            }
+          ],
+          "ask": "Posso reembolsar R$ 340?",
+          "first": {
+            "label": "Aprovar reembolso",
+            "result": "Reembolso enviado e cliente avisado. A aprovação ficou registrada no seu nome."
+          },
+          "second": {
+            "label": "Eu respondo",
+            "result": "Conversa passada para você, com o histórico e o rascunho prontos."
+          }
+        },
+        "site": {
+          "tab": "Fechar a semana da obra",
+          "steps": [
+            {
+              "call": "agenda.sexta_16h",
+              "text": "Hora de fechar a semana de 14 pessoas em 3 obras."
+            },
+            {
+              "call": "ponto.ler_semana",
+              "text": "Juntar presença, diárias e vales antes de calcular."
+            },
+            {
+              "call": "folha.montar",
+              "text": "Folha pronta e custo dividido por obra."
+            },
+            {
+              "call": "conferir.presenca",
+              "text": "O Pedro aparece em duas obras na quarta-feira. Um dos lançamentos está errado."
+            }
+          ],
+          "ask": "Em qual obra fica a diária de quarta?",
+          "first": {
+            "label": "Obra Jardins",
+            "result": "Diária lançada na Obra Jardins e folha pronta para pagar."
+          },
+          "second": {
+            "label": "Dividir entre as duas",
+            "result": "Diária dividida meio a meio e folha pronta para pagar."
+          }
+        }
+      }
+    }
   },
   "process": {
-    "eyebrow": "04 / Processo",
     "title": "Três etapas. A primeira é de graça.",
-    "caption": "A rota, do primeiro contato à operação",
     "steps": [
       {
         "title": "Diagnóstico",
@@ -136,11 +221,9 @@
         "meta": "mensal · enquanto fizer sentido",
         "text": "Passamos a ser o time de tecnologia da empresa: roadmap, manutenção, novas automações, plantão e decisão técnica. Sem multa e sem fidelidade. Quem fica, fica porque compensa."
       }
-    ],
-    "nodes": ["DIAGNÓSTICO", "PRIMEIRA ENTREGA", "PARCERIA"]
+    ]
   },
   "about": {
-    "eyebrow": "05 / Quem somos",
     "title": "Dois sócios, os dois escrevem código.",
     "lead": "Boutique quer dizer poucos clientes de cada vez e nenhuma camada no meio. É a nossa vantagem e o nosso limite. Somos honestos sobre os dois.",
     "people": [
@@ -156,7 +239,6 @@
     "quote": "A gente prefere dizer “não precisa construir isso” e perder o projeto a construir algo que você vai manter por obrigação."
   },
   "fit": {
-    "eyebrow": "06 / Encaixe",
     "title": "Não atendemos todo mundo.",
     "yesTitle": "Funciona bem com",
     "yes": [
@@ -173,7 +255,6 @@
     ]
   },
   "start": {
-    "eyebrow": "07 / Começo",
     "title": "Comece pelo diagnóstico.",
     "lead": "Responda algumas perguntas rápidas e veja um primeiro resultado aqui mesmo. Depois, se quiser, deixe seu contato: respondemos em até 24h úteis com um horário, ou dizendo honestamente que não somos a melhor opção pro seu caso.",
     "direct": "Prefere direto?"

@@ -14,14 +14,12 @@
     "capabilities": "Capabilities",
     "process": "Process",
     "about": "About",
-    "language": "Language"
+    "language": "Language",
+    "cta": "Start the diagnostic"
   },
   "hero": {
-    "eyebrow": "Software engineering boutique",
     "title": "Your problem is rarely <em>a missing system</em>.",
     "sub": "It's a process that stalls, data that doesn't talk, expensive people doing a robot's work. We come in as your company's technology partner. We learn the operation from the inside, decide what should be automated, built, or simply removed, and then execute.",
-    "ctaPrimary": "Book a diagnostic",
-    "ctaSecondary": "How we work",
     "note": "A 45-minute call, free and with no strings. You leave with a map, even if you never hire us.",
     "strip": [
       "senior engineers. You talk to whoever writes the code.",
@@ -31,7 +29,6 @@
     ]
   },
   "problem": {
-    "eyebrow": "01 / The diagnosis",
     "title": "Almost every company asks for a system when what it needs is a decision.",
     "lead": "Badly chosen software costs twice: once to build, then again to keep alive. Before writing a line, we look at where the money and the hours actually leak.",
     "items": [
@@ -43,7 +40,6 @@
     ]
   },
   "model": {
-    "eyebrow": "02 / The model",
     "title": "A technology partner, not a project vendor.",
     "lead": "A vendor ships a scope and leaves. A partner stays accountable for how the operation performs, and has every incentive to keep what was built running and improving.",
     "cards": [
@@ -66,7 +62,6 @@
     ]
   },
   "capabilities": {
-    "eyebrow": "03 / Capabilities",
     "title": "What we can actually stand up.",
     "lead": "A list of tools sells nothing. What matters is what each one solves. In the order they usually show up at the companies we work with.",
     "items": [
@@ -104,22 +99,112 @@
     "footnote": "<b>Blockchain and tokenization</b> are in-house too, but we only bring them in when the problem genuinely calls for it, which is rare. If someone pitches you blockchain before understanding your operation, be suspicious."
   },
   "agent": {
-    "eyebrow": "In practice",
     "title": "An agent is not a chat. It is a loop.",
     "lead": "It watches an event in your system, decides what to do, executes and then checks its own work. What tells a good one from a bad one is step four, when the numbers don't add up.",
-    "caption": "Illustrative example",
-    "log": [
-      "webhook: order #4821 paid",
-      "customer not found in the ERP",
-      "creates the record and links the order",
-      "amount differs from the gateway. escalates to a person"
-    ],
-    "stages": ["OBSERVE", "DECIDE", "EXECUTE", "VERIFY"]
+    "stages": ["Observe", "Decide", "Execute", "Verify"],
+    "demo": {
+      "tabsLabel": "Pick a task for the agent",
+      "note": "Simulation, made-up data",
+      "running": "Agent working",
+      "waiting": "Waiting for you",
+      "done": "Done",
+      "again": "Run again",
+      "scenarios": {
+        "payment": {
+          "tab": "Reconcile a payment",
+          "steps": [
+            {
+              "call": "gateway.event",
+              "text": "Order 4821 was paid."
+            },
+            {
+              "call": "erp.find_customer",
+              "text": "The customer isn't in the ERP. I need to create the record before posting."
+            },
+            {
+              "call": "erp.create_record",
+              "text": "Record created and order linked."
+            },
+            {
+              "call": "check.amounts",
+              "text": "The gateway received $1,180 and the order is $1,280. It doesn't match."
+            }
+          ],
+          "ask": "$100 is missing. Charge the difference or accept it as a discount?",
+          "first": {
+            "label": "Charge the difference",
+            "result": "A $100 charge is ready for the customer. The decision is logged under your name."
+          },
+          "second": {
+            "label": "Accept the discount",
+            "result": "Posted with a $100 discount. The decision is logged under your name."
+          }
+        },
+        "support": {
+          "tab": "Answer a customer",
+          "steps": [
+            {
+              "call": "support.new_message",
+              "text": "“My order never arrived, I want to cancel.”"
+            },
+            {
+              "call": "delivery.track",
+              "text": "Three days late. The policy allows cancelling with a refund."
+            },
+            {
+              "call": "support.draft",
+              "text": "Reply ready, with an apology and both options."
+            },
+            {
+              "call": "check.limits",
+              "text": "The refund is $340 and my limit is $200. I can't decide this alone."
+            }
+          ],
+          "ask": "Can I refund $340?",
+          "first": {
+            "label": "Approve refund",
+            "result": "Refund sent and customer notified. The approval is logged under your name."
+          },
+          "second": {
+            "label": "I'll reply",
+            "result": "Conversation handed to you, with the history and the draft ready."
+          }
+        },
+        "site": {
+          "tab": "Close the site's week",
+          "steps": [
+            {
+              "call": "calendar.friday_4pm",
+              "text": "Time to close the week for 14 people on 3 sites."
+            },
+            {
+              "call": "attendance.read_week",
+              "text": "Gather attendance, day rates and advances before calculating."
+            },
+            {
+              "call": "payroll.build",
+              "text": "Payroll ready and cost split by site."
+            },
+            {
+              "call": "check.attendance",
+              "text": "Pedro shows up at two sites on Wednesday. One of the entries is wrong."
+            }
+          ],
+          "ask": "Which site gets Wednesday's day rate?",
+          "first": {
+            "label": "Jardins site",
+            "result": "Day rate posted to the Jardins site and payroll ready to pay."
+          },
+          "second": {
+            "label": "Split between both",
+            "result": "Day rate split in half and payroll ready to pay."
+          }
+        }
+      }
+    }
   },
   "process": {
-    "eyebrow": "04 / Process",
     "title": "Three stages. The first one is free.",
-    "caption": "The route, from first contact to operation",
     "steps": [
       {
         "title": "Diagnostic",
@@ -136,11 +221,9 @@
         "meta": "monthly · for as long as it fits",
         "text": "We become the company's technology team: roadmap, maintenance, new automations, on-call and technical decisions. No penalties and no lock-in. Whoever stays, stays because it pays."
       }
-    ],
-    "nodes": ["DIAGNOSTIC", "FIRST DELIVERY", "PARTNERSHIP"]
+    ]
   },
   "about": {
-    "eyebrow": "05 / About",
     "title": "Two partners. Both of us write code.",
     "lead": "Boutique means few clients at a time and no layers in between. It's our advantage and our constraint. We're honest about both.",
     "people": [
@@ -156,7 +239,6 @@
     "quote": "We'd rather say “you don't need to build this” and lose the project than build something you'll maintain out of obligation."
   },
   "fit": {
-    "eyebrow": "06 / Fit",
     "title": "We don't take every client.",
     "yesTitle": "Works well with",
     "yes": [
@@ -173,7 +255,6 @@
     ]
   },
   "start": {
-    "eyebrow": "07 / Start here",
     "title": "Start with the diagnostic.",
     "lead": "Answer a few quick questions and see a first result right here. Then, if you like, leave your contact: we reply within one business day with a time slot, or with an honest note that we're not the best fit for your case.",
     "direct": "Rather go direct?"

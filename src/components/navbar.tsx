@@ -39,6 +39,9 @@ export function Navbar() {
         <a className="lnk" href="#quem">
           {t("about")}
         </a>
+        <a className="btn nav-cta" href="#diagnostico">
+          {t("cta")}
+        </a>
         <div className="lang" role="group" aria-label={t("language")}>
           {routing.locales.map((code) => (
             <Link

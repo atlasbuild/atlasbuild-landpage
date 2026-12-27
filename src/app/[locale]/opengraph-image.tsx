@@ -13,7 +13,9 @@ export default async function Image({
 }) {
   const { locale } = await params;
   const messages = await getMessages({ locale });
-  const hero = messages.hero as { eyebrow: string; title: string };
+  const hero = messages.hero as { title: string };
+
+  const footer = messages.footer as { tagline: string };
 
   return new ImageResponse(
     <div
@@ -24,7 +26,7 @@ export default async function Image({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        background: "#0b1410",
+        background: "#070c0a",
         color: "#e8dcc4",
       }}
     >
@@ -32,7 +34,7 @@ export default async function Image({
       <div style={{ fontSize: 76, lineHeight: 1.12, maxWidth: 980 }}>
         {hero.title.replace(/<[^>]+>/g, "")}
       </div>
-      <div style={{ fontSize: 28, color: "#94a396" }}>{hero.eyebrow}</div>
+      <div style={{ fontSize: 28, color: "#94a396" }}>{footer.tagline}</div>
     </div>,
     size,
   );

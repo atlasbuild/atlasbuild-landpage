@@ -7,16 +7,20 @@ import {
   CHOICES,
   CONTACT_STEPS,
   OPTIONAL_STEPS,
+  PROBLEM_EVENT,
   estimateHours,
   isChoiceStep,
   notesFor,
   stepsFor,
   validateText,
   type Answers,
+  type Problem,
   type Step,
   type TextError,
   type TextStep,
 } from "@/lib/diagnostic";
+import type { Shape } from "@/lib/particle-shapes";
+import { Stage } from "./stage";
 
 const CONTACT_EMAIL = "contato@atlasbuild.io";
 const TYPING_MS = 650;
@@ -26,6 +30,15 @@ const INPUT: Record<TextStep, { type: string; autoComplete: string }> = {
   company: { type: "text", autoComplete: "organization" },
   email: { type: "email", autoComplete: "email" },
   phone: { type: "tel", autoComplete: "tel" },
+};
+
+const PROBLEM_SHAPE: Record<Problem, Shape> = {
+  spreadsheet: "sheet",
+  tools: "network",
+  support: "bubble",
+  numbers: "bars",
+  legacy: "legacy",
+  idea: "spark",
 };
 
 type Status = "asking" | "sending" | "sent" | "rate" | "error";
@@ -67,6 +80,21 @@ export function DiagnosticChat() {
         ?.focus({ preventScroll: true });
     }
   }, [answers, typing, status]);
+
+  // A primeira pergunta também aparece no topo da página.
+  useEffect(() => {
+    function onProblem(event: Event) {
+      const { detail } = event as CustomEvent<Problem>;
+      started.current = true;
+      setAnswers({ problem: detail });
+      setStatus("asking");
+      setDraft("");
+      setError(null);
+      setTyping(true);
+    }
+    window.addEventListener(PROBLEM_EVENT, onProblem);
+    return () => window.removeEventListener(PROBLEM_EVENT, onProblem);
+  }, []);
 
   async function submit(all: Answers) {
     setStatus("sending");
@@ -143,155 +171,165 @@ export function DiagnosticChat() {
     current as Step,
   );
 
-  return (
-    <div className="chat">
-      <div
-        className="chat-log"
-        ref={logRef}
-        role="log"
-        aria-label={t("label")}
-        tabIndex={0}
-      >
-        <p className="bub bot">{t("intro")}</p>
-        <p className="bub bot">{t("steps.problem.question")}</p>
-        {answered.map((step) => {
-          const reply = echo(step);
-          const following = steps[steps.indexOf(step) + 1];
-          const isLast = step === answered[answered.length - 1];
-          const waiting = isLast && typing;
-          return (
-            <div className="turn" data-turn key={step}>
-              <p className="bub me">{answerLabel(step)}</p>
-              {waiting ? (
-                <p className="bub bot dots">
-                  <span className="sr-only">{t("typing")}</span>
-                  <i />
-                  <i />
-                  <i />
-                </p>
-              ) : (
-                <>
-                  {reply && <p className="bub bot">{reply}</p>}
-                  {step === "detail" && <Result answers={answers} />}
-                  {following && (
-                    <p className="bub bot">
-                      {t(`steps.${following}.question`)}
-                    </p>
-                  )}
-                </>
-              )}
-            </div>
-          );
-        })}
-        {status !== "asking" && (
-          <div className="turn" data-turn>
-            <p className="bub bot" role="status">
-              {status === "sending" && t("sending")}
-              {status === "sent" &&
-                t("sent", {
-                  name: answers.name ?? "",
-                  email: answers.email ?? "",
-                })}
-              {status === "rate" && t("rateLimited")}
-              {status === "error" && t("failed")}
-            </p>
-          </div>
-        )}
-      </div>
+  const shape: Shape =
+    status === "sent" || !answers.problem
+      ? "globe"
+      : answers.detail !== undefined
+        ? "check"
+        : PROBLEM_SHAPE[answers.problem as Problem];
 
-      <div className="chat-composer" ref={composerRef}>
-        {showComposer && isChoiceStep(current) && (
-          <div
-            className="opts"
-            role="group"
-            aria-label={t(`steps.${current}.question`)}
-          >
-            {CHOICES[current].map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => answer(current, option)}
-              >
-                {t(`steps.${current}.options.${option}.label`)}
-              </button>
-            ))}
-          </div>
-        )}
-        {showComposer && !isChoiceStep(current) && (
-          <form
-            className="chat-form"
-            noValidate
-            onSubmit={(event) => submitText(event, current)}
-          >
-            <input
-              key={current}
-              {...INPUT[current]}
-              name={current}
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder={t(`steps.${current}.placeholder`)}
-              aria-label={t(`steps.${current}.question`)}
-              aria-invalid={error !== null}
-              aria-describedby={error ? "chat-error" : undefined}
-            />
-            <input
-              className="hp"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              value={website}
-              onChange={(event) => setWebsite(event.target.value)}
-            />
-            <button className="btn" type="submit">
-              {t("send")}
-            </button>
-            {OPTIONAL_STEPS.includes(current) && (
-              <button
-                className="btn-ghost"
-                type="button"
-                onClick={() => answer(current, "")}
-              >
-                {t("skip")}
-              </button>
-            )}
-          </form>
-        )}
-        {error && (
-          <p className="chat-error" id="chat-error" role="alert">
-            {t(`errors.${error}`)}
-          </p>
-        )}
-        {(status === "error" || status === "rate") && (
-          <div className="chat-form">
-            {status === "error" && (
-              <button
-                className="btn"
-                type="button"
-                onClick={() => void submit(answers)}
-              >
-                {t("retry")}
-              </button>
-            )}
-            <a className="btn-ghost" href={mailto()}>
-              {t("mail")}
-            </a>
-          </div>
-        )}
-        <div className="chat-foot">
-          {showComposer && isContact && <span>{t("privacy")}</span>}
-          {showComposer && answered.length > 0 && (
-            <button type="button" onClick={back}>
-              {t("back")}
-            </button>
-          )}
-          {status === "sent" && (
-            <button type="button" onClick={restart}>
-              {t("restart")}
-            </button>
+  return (
+    <div className="chat-area">
+      <div className="chat" id="conversa">
+        <div
+          className="chat-log"
+          ref={logRef}
+          role="log"
+          aria-label={t("label")}
+          tabIndex={0}
+        >
+          <p className="bub bot">{t("intro")}</p>
+          <p className="bub bot">{t("steps.problem.question")}</p>
+          {answered.map((step) => {
+            const reply = echo(step);
+            const following = steps[steps.indexOf(step) + 1];
+            const isLast = step === answered[answered.length - 1];
+            const waiting = isLast && typing;
+            return (
+              <div className="turn" data-turn key={step}>
+                <p className="bub me">{answerLabel(step)}</p>
+                {waiting ? (
+                  <p className="bub bot dots">
+                    <span className="sr-only">{t("typing")}</span>
+                    <i />
+                    <i />
+                    <i />
+                  </p>
+                ) : (
+                  <>
+                    {reply && <p className="bub bot">{reply}</p>}
+                    {step === "detail" && <Result answers={answers} />}
+                    {following && (
+                      <p className="bub bot">
+                        {t(`steps.${following}.question`)}
+                      </p>
+                    )}
+                  </>
+                )}
+              </div>
+            );
+          })}
+          {status !== "asking" && (
+            <div className="turn" data-turn>
+              <p className="bub bot" role="status">
+                {status === "sending" && t("sending")}
+                {status === "sent" &&
+                  t("sent", {
+                    name: answers.name ?? "",
+                    email: answers.email ?? "",
+                  })}
+                {status === "rate" && t("rateLimited")}
+                {status === "error" && t("failed")}
+              </p>
+            </div>
           )}
         </div>
+
+        <div className="chat-composer" ref={composerRef}>
+          {showComposer && isChoiceStep(current) && (
+            <div
+              className="opts"
+              role="group"
+              aria-label={t(`steps.${current}.question`)}
+            >
+              {CHOICES[current].map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => answer(current, option)}
+                >
+                  {t(`steps.${current}.options.${option}.label`)}
+                </button>
+              ))}
+            </div>
+          )}
+          {showComposer && !isChoiceStep(current) && (
+            <form
+              className="chat-form"
+              noValidate
+              onSubmit={(event) => submitText(event, current)}
+            >
+              <input
+                key={current}
+                {...INPUT[current]}
+                name={current}
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                placeholder={t(`steps.${current}.placeholder`)}
+                aria-label={t(`steps.${current}.question`)}
+                aria-invalid={error !== null}
+                aria-describedby={error ? "chat-error" : undefined}
+              />
+              <input
+                className="hp"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={website}
+                onChange={(event) => setWebsite(event.target.value)}
+              />
+              <button className="btn" type="submit">
+                {t("send")}
+              </button>
+              {OPTIONAL_STEPS.includes(current) && (
+                <button
+                  className="btn-ghost"
+                  type="button"
+                  onClick={() => answer(current, "")}
+                >
+                  {t("skip")}
+                </button>
+              )}
+            </form>
+          )}
+          {error && (
+            <p className="chat-error" id="chat-error" role="alert">
+              {t(`errors.${error}`)}
+            </p>
+          )}
+          {(status === "error" || status === "rate") && (
+            <div className="chat-form">
+              {status === "error" && (
+                <button
+                  className="btn"
+                  type="button"
+                  onClick={() => void submit(answers)}
+                >
+                  {t("retry")}
+                </button>
+              )}
+              <a className="btn-ghost" href={mailto()}>
+                {t("mail")}
+              </a>
+            </div>
+          )}
+          <div className="chat-foot">
+            {showComposer && isContact && <span>{t("privacy")}</span>}
+            {showComposer && answered.length > 0 && (
+              <button type="button" onClick={back}>
+                {t("back")}
+              </button>
+            )}
+            {status === "sent" && (
+              <button type="button" onClick={restart}>
+                {t("restart")}
+              </button>
+            )}
+          </div>
+        </div>
       </div>
+      <Stage className="stage-chat" shape={shape} />
     </div>
   );
 }

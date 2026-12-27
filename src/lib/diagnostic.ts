@@ -20,6 +20,11 @@ export const CHOICES = {
   urgency: ["now", "quarter", "exploring"],
 } as const;
 
+export type Problem = (typeof CHOICES.problem)[number];
+
+/** Avisa o chat de que o problema já foi escolhido em outro ponto da página. */
+export const PROBLEM_EVENT = "atlas:problem";
+
 export type ChoiceStep = keyof typeof CHOICES;
 export type ContactStep = "name" | "company" | "email" | "phone";
 export type TextStep = "detail" | ContactStep;

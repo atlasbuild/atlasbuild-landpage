@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-host);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -36,17 +36,17 @@
 :root {
   color-scheme: dark;
   --radius: 0.25rem;
-  --background: #0b1410;
+  --background: #070c0a;
   --foreground: #e8dcc4;
-  --card: #101c16;
+  --card: #0d1512;
   --card-foreground: #e8dcc4;
-  --popover: #101c16;
+  --popover: #0d1512;
   --popover-foreground: #e8dcc4;
   --primary: #d9b26a;
-  --primary-foreground: #0b1410;
+  --primary-foreground: #070c0a;
   --secondary: #1c2b23;
   --secondary-foreground: #e8dcc4;
-  --muted: #101c16;
+  --muted: #0d1512;
   --muted-foreground: #94a396;
   --accent: #1c2b23;
   --accent-foreground: #e8dcc4;
